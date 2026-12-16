@@ -41,17 +41,29 @@ public class MathViewModel extends ViewModel {
         switch (gamemode) {
             case KEFEL:
                 model = new KefelModel();
+                newQuestion();
                 break;
             case CHALLENGE:
                 model = new ChallengeModel();
+                newQuestion();
                 break;
             case UP_TO_20:
                 model = new Upto20Model();
+                newQuestion();
                 break;
         }
 
 
 
+    }
+
+    public void checkAnswer(int ans) {
+        boolean correct = model.checkAnswer(ans);
+        answerCorrect.setValue(correct);
+
+        if (correct) {
+            newQuestion();
+        }
     }
 
 

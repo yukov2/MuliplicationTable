@@ -12,9 +12,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 
 public class MainActivity extends AppCompatActivity {
-    Controller controller;
+    MathViewModel viewModel;
     Button btnChallenge;
     Button btnUpto20;
     Button btnKefel;
@@ -41,20 +43,47 @@ public class MainActivity extends AppCompatActivity {
         ans = findViewById(R.id.answerBox);
         tvNum1 = findViewById(R.id.tvNum1);
         tvNum2 = findViewById(R.id.tvNum2);
-        controller = new Controller(this);
+        viewModel = new ViewModelProvider(this).get(MathViewModel.class);
+
+
+        viewModel.getNum1().observe(this, number -> {
+            tvNum1.setText(String.valueOf(number));
+        });
+
+        viewModel.getNum2().observe(this, number -> {
+            tvNum2.setText(String.valueOf(number));
+        });
+
+
+        viewModel.getAnswerCorrect().observe(this, correct -> {
+            if (correct == null) {
+                return;
+            }
+
+            if (correct) {
+                Toast.makeText(this, "Correct!", Toast.LENGTH_SHORT).show();
+                ans.setText("");
+            }
+            else {
+                Toast.makeText(this, "Wrong!", Toast.LENGTH_SHORT).show();
+                ans.setText("");
+            }
+        });
+
+
 
 
         btnUpto20.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                controller.setGamemode(Gamemode.UP_TO_20);
+                viewModel.setGamemode(Gamemode.UP_TO_20);
             }
         });
         btnKefel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                controller.setGamemode(Gamemode.KEFEL);
+                viewModel.setGamemode(Gamemode.KEFEL);
             }
         });
 
@@ -62,7 +91,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                controller.setGamemode(Gamemode.CHALLENGE);
+                viewModel.setGamemode(Gamemode.CHALLENGE);
 
             }
         });
@@ -71,24 +100,12 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String answer = ans.getText().toString();
-                controller.checkAnswer(Integer.parseInt(answer));
+                viewModel.checkAnswer(Integer.parseInt(answer));
             }
         });
 
 
     }
 
-    public void displayNums(int num1, int num2) {
-        tvNum1.setText("" + num1);
-        tvNum2.setText("" + num2);
-    }
 
-    public void correctAns() {
-        Toast.makeText(MainActivity.this, "Correct!", Toast.LENGTH_SHORT).show();
-        controller.setGamemode(Gamemode.KEFEL);
-        ans.setText(null);
-    }
-    public void wrongAns() {
-        Toast.makeText(MainActivity.this, "Moron!", Toast.LENGTH_SHORT).show();
-    }
 }
