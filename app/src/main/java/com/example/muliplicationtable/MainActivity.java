@@ -1,5 +1,6 @@
 package com.example.muliplicationtable;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     EditText ans;
     TextView tvNum1;
     TextView tvNum2;
+    TextView tvUsername;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +45,12 @@ public class MainActivity extends AppCompatActivity {
         ans = findViewById(R.id.answerBox);
         tvNum1 = findViewById(R.id.tvNum1);
         tvNum2 = findViewById(R.id.tvNum2);
+        tvUsername = findViewById(R.id.tvUserName);
         viewModel = new ViewModelProvider(this).get(MathViewModel.class);
+
+        Intent intent = getIntent();
+        tvUsername.setText(intent.getStringExtra("firstName") +" " + intent.getStringExtra("lastName"));
+
 
 
         viewModel.getNum1().observe(this, number -> {
